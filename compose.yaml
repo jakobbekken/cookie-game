@@ -1,0 +1,12 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: on-failure
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - 8000:8000
+    volumes:
+      - ./backend:/app
