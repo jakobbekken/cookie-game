@@ -1,6 +1,7 @@
 import asyncio
 import websockets
 import json
+import argparse
 
 
 async def play_game(player_id: str):
@@ -27,4 +28,9 @@ async def play_game(player_id: str):
                 break
 
 
-asyncio.run(play_game("alice"))
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("player_id")
+    args = parser.parse_args()
+
+    asyncio.run(play_game(args.player_id))
