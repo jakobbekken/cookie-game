@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Admin Panel</title>
+</head>
+<body>
+  <h1>Game Control</h1>
+  <button onclick="start()">Start</button>
+  <button onclick="pause()">Pause</button>
+  <button onclick="resume()">Resume</button>
+  <button onclick="status()">Status</button>
+  <button onclick="log()">Show Round Log</button>
+  
+  <pre id="output"></pre>
+
+  <script>
+
+    const url = "http://localhost:8000"
+    async function start() {
+      const res = await fetch(`${url}/start`, { method: "POST" });
+      document.getElementById("output").innerText = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function pause() {
+      const res = await fetch(`${url}/pause`, { method: "POST" });
+      document.getElementById("output").innerText = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function resume() {
+      const res = await fetch(`${url}/resume`, { method: "POST" });
+      document.getElementById("output").innerText = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function status() {
+      const res = await fetch(`${url}/status`);
+      document.getElementById("output").innerText = JSON.stringify(await res.json(), null, 2);
+    }
+
+    async function log() {
+      const res = await fetch(`${url}/round_log`);
+      document.getElementById("output").innerText = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

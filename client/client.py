@@ -2,19 +2,29 @@ import asyncio
 import websockets
 import json
 
-player_name = "player_1"
 
-
-async def send_messages():
-    uri = f"ws://localhost:8000/ws/{player_name}"
+async def play_game(player_id: str):
+    uri = f"ws://localhost:8000/ws/{player_id}"
     async with websockets.connect(uri) as websocket:
-        counter = 1
+        print(f"Connected as {player_id}")
+
         while True:
-            msg = {"message": f"Hello #{counter}"}
-            await websocket.send(json.dumps(msg))
-            reply = await websocket.recv()
-            print("Server replied:", reply)
-            counter += 1
+            try:
+                data = await websocket.recv()
+                msg = json.loads(data)
+                print("Server:", msg)
+
+                if msg.get("status") == "round_start":
+                    production = 4000
+                    cost = 20
+
+                    action = {"production": production, "cost": cost}
+                    await websocket.send(json.dumps(action))
+                    print(f"Sent action: {action}")
+
+            except websockets.exceptions.ConnectionClosed:
+                print("Connection closed")
+                break
 
 
-asyncio.run(send_messages())
+asyncio.run(play_game("alice"))
