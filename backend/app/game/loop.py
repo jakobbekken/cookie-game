@@ -1,6 +1,7 @@
 import asyncio, time
 from . import state
 from .broadcast import broadcast
+from .logic import resolve_round
 
 
 async def game_loop():
@@ -20,21 +21,15 @@ async def game_loop():
         )
         await asyncio.sleep(state.TICK_RATE)
 
-        actions = {
-            pid: state.current_actions.get(pid, {"message": "<no action>"})
-            for pid in state.connected_players
-        }
+        round_entry = resolve_round(round_number, tick_time)
 
-        state.round_log.append(
-            {"round": round_number, "time": tick_time, "actions": actions}
-        )
-        print(f"[{tick_time}] Round {round_number} -> {actions}")
+        print(f"[{tick_time}] Round {round_number} -> {round_entry['results']}")
 
         await broadcast(
             {
                 "round": round_number,
                 "time": tick_time,
-                "actions": actions,
+                "results": round_entry["results"],
                 "status": "round_result",
             }
         )
